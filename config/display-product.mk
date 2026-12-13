@@ -110,16 +110,16 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.display.use_smooth_motion=1 \
     vendor.display.disable_stc_dimming=1 \
     vendor.display.enable_dpps_dynamic_fps=1 \
-    debug.sf.disable_client_composition_cache=1 \
+    debug.sf.disable_client_composition_cache?=1 \
     debug.sf.enable_gl_backpressure=1 \
     debug.sf.enable_advanced_sf_phase_offset=1 \
     vendor.display.vds_allow_hwc=1 \
     debug.sf.use_phase_offsets_as_durations=1 \
-    debug.sf.late.app.duration=13666666 \
-    debug.sf.early.app.duration=13666666 \
-    debug.sf.earlyGl.app.duration=13666666 \
-    debug.sf.early.sf.duration=10500000 \
-    debug.sf.earlyGl.sf.duration=10500000 \
+    debug.sf.late.app.duration?=13666666 \
+    debug.sf.early.app.duration?=13666666 \
+    debug.sf.earlyGl.app.duration?=13666666 \
+    debug.sf.early.sf.duration?=10500000 \
+    debug.sf.earlyGl.sf.duration?=10500000 \
     debug.sf.late.sf.duration=10500000 \
     vendor.display.enable_async_vds_creation=1 \
     vendor.display.enable_rounded_corner=1 \
@@ -127,7 +127,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     vendor.display.enable_rc_support=1 \
     vendor.display.disable_sdr_histogram=1 \
     vendor.display.enable_hdr10_gpu_target=1 \
-    debug.sf.predict_hwc_composition_strategy=0 \
+    debug.sf.predict_hwc_composition_strategy?=0 \
     debug.sf.treat_170m_as_sRGB=1 \
     vendor.display.enable_display_extensions=1
 
@@ -140,7 +140,7 @@ endif
 # Enable offline rotator for Bengal.
 ifneq ($(TARGET_BOARD_PLATFORM),bengal)
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.display.disable_offline_rotator=1
+    vendor.display.disable_offline_rotator?=1
 else
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.display.disable_rotator_ubwc=1 \
@@ -162,12 +162,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 
 ifneq ($(PLATFORM_VERSION), 10)
-    PRODUCT_PROPERTY_OVERRIDES +=  vendor.display.enable_async_powermode=0
+    PRODUCT_PROPERTY_OVERRIDES +=  vendor.display.enable_async_powermode?=0
 endif
 
 ifeq ($(TARGET_BOARD_PLATFORM),parrot)
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.sf.enable_hwc_vds=false \
+    debug.sf.enable_hwc_vds?=false \
     persist.sys.sf.color_mode=7 \
     vendor.display.disable_sdr_dimming=1 \
     vendor.display.allow_tonemap_native=1
@@ -178,33 +178,33 @@ PRODUCT_PROPERTY_OVERRIDES += \
 endif
 
 #Set WCG properties
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.has_wide_color_display=true
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.has_HDR_display=true
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.has_wide_color_display?=true
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.has_HDR_display?=true
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.use_color_management=true
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.wcg_composition_dataspace=143261696
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.protected_contents=true
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.use_content_detection_for_refresh_rate=true
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.set_touch_timer_ms=200
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.set_touch_timer_ms?=200
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.max_frame_buffer_acquired_buffers?=3
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.max_virtual_display_dimension=4096
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.game_default_frame_rate_override=60
 ifeq ($(filter $(TARGET_BOARD_PLATFORM), blair, parrot),$(TARGET_BOARD_PLATFORM))
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.supports_background_blur=0
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.supports_background_blur?=0
 else
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.supports_background_blur=1
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.supports_background_blur?=1
 endif
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 # Recovery is enabled, logging is enabled
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.display.disable_hw_recovery_dump=0
+    vendor.display.disable_hw_recovery_dump?=0
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.display.hw_recovery_threshold=5
 else
 # Recovery is enabled, logging is disabled
 PRODUCT_PROPERTY_OVERRIDES += \
-    vendor.display.disable_hw_recovery_dump=1
+    vendor.display.disable_hw_recovery_dump?=1
 endif
 TARGET_IS_HEADLESS := false
 
