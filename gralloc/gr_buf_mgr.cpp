@@ -342,7 +342,11 @@ void BufferManager::RegisterHandleLocked(const private_handle_t *hnd, int ion_ha
       buffer->reserved_region_ptr = nullptr;
     }
 
+#ifdef GRALLOC_HANDLE_HAS_NO_CUSTOM_CONTENT_MD_RESERVED_SIZE
+    buffer->custom_content_md_size = 0;
+#else
     buffer->custom_content_md_size = hnd->custom_content_md_reserved_size;
+#endif
     if (buffer->custom_content_md_size > 0) {
       buffer->custom_content_md_region_ptr =
           reinterpret_cast<void *>(hnd->base_metadata + sizeof(MetaData_t) + buffer->reserved_size);
@@ -699,7 +703,9 @@ Error BufferManager::AllocateBuffer(const BufferDescriptor &descriptor, buffer_h
   hnd->base = 0;
   hnd->base_metadata = 0;
   hnd->layer_count = layer_count;
+#ifndef GRALLOC_HANDLE_HAS_NO_CUSTOM_CONTENT_MD_RESERVED_SIZE
   hnd->custom_content_md_reserved_size = custom_content_md_reserved_size;
+#endif
 
   bool use_adreno_for_size = CanUseAdrenoForSize(buffer_type, usage);
   if (use_adreno_for_size) {

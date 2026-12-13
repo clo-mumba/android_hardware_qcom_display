@@ -2213,7 +2213,11 @@ void UnmapAndReset(private_handle_t *handle) {
   uint64_t reserved_region_size = handle->reserved_size;
   if (private_handle_t::validate(handle) == 0 && handle->base_metadata) {
     munmap(reinterpret_cast<void *>(handle->base_metadata),
+#ifdef GRALLOC_HANDLE_HAS_NO_CUSTOM_CONTENT_MD_RESERVED_SIZE
+           GetMetaDataSize(reserved_region_size, 0));
+#else
            GetMetaDataSize(reserved_region_size, handle->custom_content_md_reserved_size));
+#endif
     handle->base_metadata = 0;
   }
 }
@@ -2230,7 +2234,11 @@ int ValidateAndMap(private_handle_t *handle) {
 
   if (!handle->base_metadata) {
     uint64_t reserved_region_size = handle->reserved_size;
+#ifdef GRALLOC_HANDLE_HAS_NO_CUSTOM_CONTENT_MD_RESERVED_SIZE
+    uint64_t size = GetMetaDataSize(reserved_region_size, 0);
+#else
     uint64_t size = GetMetaDataSize(reserved_region_size, handle->custom_content_md_reserved_size);
+#endif
     void *base = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, handle->fd_metadata, 0);
     if (base == reinterpret_cast<void *>(MAP_FAILED)) {
       ALOGE("%s: metadata mmap failed - handle:%p fd: %d err: %s", __func__, handle,
