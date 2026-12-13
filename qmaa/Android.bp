@@ -1,6 +1,6 @@
 soong_namespace {
     imports: [
-        "hardware/qcom-caf/sm8450-6.6",
+        "kernel/motorola/sm6450-modules",
     ],
 }
 composer_srcs = ["*.cpp"]
